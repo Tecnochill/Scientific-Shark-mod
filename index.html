@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Shark</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fundo estrelado -->
+  <div class="starfield"></div>
+  <div class="nebula-bg"></div>
+
+  <div id="app">
+
+    <!-- ══════════════════════════════
+         PÁGINA DE AUTENTICAÇÃO
+    ══════════════════════════════ -->
+    <div id="auth-page" class="page auth-page active">
+      <div class="auth-card">
+
+        <!-- Logo -->
+        <div class="auth-logo">
+          <span class="logo-icon">🦈</span>
+          <h1>SCIENTIFIC SHARK</h1>
+          <span>Explore o universo do conhecimento</span>
+        </div>
+
+        <!-- Abas Login / Cadastro -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="form-login">LOGIN</button>
+          <button class="auth-tab" data-tab="form-register">CADASTRO</button>
+        </div>
+
+        <!-- ── FORM LOGIN ── -->
+        <form id="form-login" class="auth-form active">
+          <div id="msg-login" class="msg"></div>
+
+          <div class="form-group">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" placeholder="seu@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Senha</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>ENTRAR NA ÓRBITA</span>
+          </button>
+        </form>
+
+        <!-- ── FORM CADASTRO ── -->
+        <form id="form-register" class="auth-form" style="display:none;">
+          <div id="msg-register" class="msg"></div>
+
+          <div class="form-group">
+            <label for="reg-name">Nome Completo</label>
+            <input type="text" id="reg-name" placeholder="Seu nome" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">E-mail</label>
+            <input type="email" id="reg-email" placeholder="seu@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Senha</label>
+            <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-gender">Gênero</label>
+            <select id="reg-gender" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option value="masculino">Masculino</option>
+              <option value="feminino">Feminino</option>
+              <option value="nao-binario">Não-binário</option>
+              <option value="prefiro-nao-dizer">Prefiro não dizer</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>CRIAR CONTA</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════
+         APP PRINCIPAL (pós login)
+    ══════════════════════════════ -->
+    <div id="main-page" class="page main-page">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-logo">
+          <span class="logo-icon">🦈</span>
+          <h2>SCIENTIFIC SHARK</h2>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <button class="user-avatar-btn" title="Perfil">
+            <div class="avatar-circle" id="header-avatar">?</div>
+            <span class="user-name-header" id="header-username"></span>
+          </button>
+          <button class="btn-logout" id="btn-logout">SAIR</button>
+        </div>
+      </header>
+
+      <!-- Conteúdo das abas -->
+      <main class="content-area">
+
+        <!-- ABA NOTÍCIAS -->
+        <div id="tab-noticias" class="tab-content">
+          <div class="section-title"> Notícias</div>
+          <div class="placeholder-card">
+            <span class="ph-icon">📡</span>
+            <p>Conteúdo de notícias em breve</p>
+          </div>
+        </div>
+
+        <!-- ABA PUBLICAÇÕES -->
+        <div id="tab-publicacoes" class="tab-content">
+          <div class="section-title"> Publicações</div>
+          <div class="placeholder-card">
+            <span class="ph-icon">🔭</span>
+            <p>Publicações em breve</p>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Barra de navegação inferior -->
+      <nav class="bottom-nav">
+        <div class="nav-indicator"></div>
+
+        <button class="nav-tab" data-tab="tab-noticias">
+          <span class="nav-icon">📡</span>
+          Notícias
+        </button>
+
+        <button class="nav-tab" data-tab="tab-publicacoes">
+          <span class="nav-icon">🚀</span>
+          Publicações
+        </button>
+      </nav>
+
+    </div><!-- /main-page -->
+
+  </div><!-- /app -->
+
+  <script src="bancodedados.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Lógica das abas de autenticação (login/cadastro) -->
+  <script>
+    document.querySelectorAll(".auth-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".auth-form").forEach(f => {
+          f.style.display = "none";
+          f.classList.remove("active");
+        });
+        const form = document.getElementById(target);
+        form.style.display = "block";
+        form.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
